@@ -463,11 +463,6 @@
 			});
 		}
 
-		// document.querySelector('#map-show-button').addEventListener('click' => {
-		// 	var map = document.querySelector('#map');
-		// 	map.style.display = 'block';
-		// });
-
 		//End Google Map Integrate...
 
 
@@ -606,5 +601,6 @@
 				document.querySelector('#qrCodeContainer').style.display = 'none';
 			}
 		});
+		// Add comment for github
 	</script>
 @endsection
