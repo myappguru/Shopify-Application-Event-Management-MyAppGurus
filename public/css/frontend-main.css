@@ -1,0 +1,252 @@
+.el-emp {
+	padding: 0 40px;
+	font-size: 14px;
+}
+.el-emp * {
+	box-sizing:border-box;
+}
+.el-emp img {
+	max-width:100%;
+}
+.el-emp .btn {
+	background: transparent;
+	border: 1px solid #000;
+	color: #000;
+	font-size: 14px;
+	transition: .25s ease all;
+	padding: 12px 25px;
+	display: inline-block;
+	border-radius: 35px;
+}
+.el-emp .btn:hover {
+	background-color: #000;
+	color: #FFF;
+}
+.el-emp .content-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+.el-emp .event-info {
+	position: relative;
+	padding: 20px;
+	color: #FFF;
+	background: #000;
+	margin-top: -50px;
+	flex: 1;
+}
+.el-emp .event-info:before {
+	content: '';
+	background: linear-gradient(0deg, rgba(0,0,0,1) 0%, rgb(143 143 143 / 0%) 100%);
+	position: absolute;
+	top: -40px;
+	left: 0;
+	width: 100%;
+	height: 40px;
+}
+.el-emp .event-info a {
+	color: #FFF;
+	text-decoration: none;
+}
+.el-emp .event-info .event-title {
+	font-weight: bold;
+	font-size: 30px;
+	line-height: 1.2;
+	margin: 0 0 10px;
+	text-decoration: none;
+	color: #FFF;
+}
+.el-emp .event-wrapp {
+	width: calc(100% / 3 - 20px);
+	margin: 0 10px 20px;
+}
+.el-emp .event-wrapp .event-index {
+	flex-direction: column;
+	display: flex;
+	position: relative;
+	width: 100%;	
+	height: 100%;
+	border-radius: 16px;
+	overflow: hidden;
+}
+.el-emp .event-image {
+	position: relative;
+	display: block;
+	padding-top: 100%;
+}
+.el-emp .event-image img {
+	position: absolute;
+	inset: 0;
+	object-fit: cover;
+	height: 100%;
+	width: 100%;
+}
+.el-emp .event-dates {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 0 -5px 10px;
+}
+.el-emp .event-dates fieldset { 
+	width: calc(100% / 3 - 10px);
+	margin: 5px;
+	background: transparent;
+	border-radius: 35px;
+	padding: 8px 14px 10px;
+	line-height: 1.2;
+}
+.el-emp .event-dates legend {
+	font-size: 10px;
+}
+.el-emp .action-wrapper {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	margin: 10px -5px 0;
+} 
+.el-emp .action-wrapper a {
+	background: transparent;
+	border: 1px solid #FFF;
+	color: #FFF;
+	transition: .25s ease all;
+	padding: 8px 15px;
+	display: inline-block;
+	border-radius: 35px;
+	margin: 5px;
+}
+.el-emp .action-wrapper a:hover {
+	background-color: #FFF;
+	color: #000;
+	border-color: #FFF;
+}
+.el-emp .event-info > span {
+	display: block;
+	margin-top: 5px;
+}
+.el-emp .navigation-container {
+	display: flex;
+	justify-content: center;
+	margin: 15px 0 40px;
+}
+.el-emp .navigation-container .event-registration-tab {
+	cursor: pointer;
+	background: transparent;
+	border: 1px solid #000;
+	color: #000;
+	min-width: 120px;
+	transition: .25s ease all;
+	padding: 8px 15px;
+	display: inline-block;
+	border-radius: 35px;
+	margin: 5px;
+	text-align: center;
+}
+.el-emp .navigation-container .event-registration-tab:hover,
+.el-emp .navigation-container .event-registration-tab.active {
+	background-color: #000;
+	color: #FFF;
+}
+.el-emp .event-reg-title img {
+	max-width: 100px;
+	margin: auto;
+	display: block;
+}
+.el-emp .event-reg-title h1 {
+	margin: 0;
+	text-align: center;
+}
+.el-emp .event-reg-title {
+	margin-bottom: 30px;
+}
+.el-emp form {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	max-width: 600px;
+	margin: auto;
+}
+.el-emp .form-group {
+	width: calc(100% / 2 - 20px);
+	margin: 0 10px 20px;
+}
+.el-emp .form-group.full-width {
+	width: calc(100% - 20px);
+}
+.el-emp .form-group label {
+	display: block;
+	margin: 0;
+	line-height: 1.2;
+	letter-spacing: 0;
+	font-size: 14px;
+}
+.el-emp .form-group input,
+.el-emp .form-group select,
+.el-emp .form-group textarea {
+	font-size: 14px;
+	padding: 10px;
+	width: 100%;
+	transition: .25s ease all;
+	border: 1px solid currentColor;
+	border-radius: 4px;
+	height: 45px;
+}
+.el-emp .form-group input:focus, 
+.el-emp .form-group select:focus,
+.el-emp .form-group textarea:focus {
+	outline: none;
+	box-shadow: 0 0 7px #a3a3a3;
+} 
+.el-emp .form-group textarea {
+	height: 100px;
+	border-radius: 8px;
+}
+.el-emp .submit-event-btn {
+	width: 100%;
+	padding: 0 10px;
+}
+.el-emp .submit-event-btn .btn {
+	width: 100%;
+	display: block;
+}
+#showEventSelectedImg {
+	font-size: 0;
+}
+@media (max-width:1366px) {
+	.el-emp .event-wrapp {
+    width: calc(100% / 2 - 20px);
+	}
+}
+@media (max-width:991px) {
+	.el-emp {
+    padding: 0 15px;
+	}
+	.el-emp .event-wrapp {
+    width: 100%;
+		margin: 0 0 20px;
+	}
+}
+@media (max-width:767px) {
+	.el-emp .event-dates fieldset {
+		width: 100%;
+    flex: 1 1 calc(50% - 10px);
+    margin: 5px;
+	}
+	.el-emp .form-group {
+    width: 100%;
+    margin: 0 0 15px;
+	}
+	.el-emp .form-group.full-width {
+    width: 100%;
+	}
+	.el-emp .submit-event-btn {
+		padding: 0;
+	}
+	.el-emp .navigation-container {
+		flex-wrap: wrap;
+	}
+	.el-emp .navigation-container .event-registration-tab:first-child {
+    flex: 1 0 100%;
+	}
+	.el-emp .navigation-container .event-registration-tab {
+    flex: 1 0 calc(50% - 10px);
+	}
+}

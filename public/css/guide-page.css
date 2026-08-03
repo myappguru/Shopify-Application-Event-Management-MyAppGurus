@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+/* guide page css */
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 100px;
+}
+* {
+	box-sizing: border-box;
+}
+img {
+	max-width: 100%;
+}
+.container {
+	max-width: 95%;
+	margin: auto;
+	padding: 0 15px;
+}
+.guide-section {
+	font-family:'Roboto', sans-serif;
+	font-weight: 400;
+	font-size: 14px;
+}
+a {
+	color: #000;
+}
+.guide-section .tab-header {
+	text-align: center;
+	position: sticky;
+	margin: 15px 0;
+	top: 0px;
+	background: #f6f6f7;
+	z-index: 1;
+}
+.guide-section .tab-header ul {
+	display: flex;
+	justify-content: center;
+	margin: 30px 0;
+	padding: 0;
+}
+.guide-section .tab-header li {
+	margin: 5px;
+	list-style: none;
+}
+.guide-section .tab-header a {
+	background: transparent;
+	border: 1px solid #000;
+	padding: 10px 15px;
+	font-weight: bold;
+	border-radius: 35px;
+	transition: .25s ease all;
+	text-decoration: none;
+	display: inline-block;
+}
+.guide-section .tab-header a:hover {
+	background-color: #000; 
+	color: #FFF;
+}
+.guide-section .img-wrapper img {
+	border: 1px solid #c9cccf;
+	box-shadow: 3px 4px 7px #c9cccf;
+	margin-bottom: 20px;
+}
+.guide-section .step {
+	border-bottom: 2px solid #dbdbdb;
+	margin: 30px 0 20px;
+	padding: 0 0 10px;
+}
+.guide-section .step img {
+	box-shadow: 6px 6px 16px #cccccc;
+	border-radius: 10px;    
+	margin: 0 0 20px;
+}
+/* guide page css end */
+
+@media (min-width:1450px) {
+	.container {
+    max-width: 1200px;
+	}
+}

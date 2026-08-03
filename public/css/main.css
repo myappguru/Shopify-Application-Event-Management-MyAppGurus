@@ -1,0 +1,3069 @@
+/*!
+ * FullCalendar v0.0.0 Stylesheet
+ * Docs & License: https://fullcalendar.io/
+ * (c) 2017 Adam Shaw
+ */
+
+
+.fc {
+	direction: ltr;
+	text-align: left;
+}
+
+.fc-rtl {
+	text-align: right;
+}
+
+body .fc {
+	/* extra precedence to overcome jqui */
+	font-size: 1em;
+}
+
+
+/* Colors
+--------------------------------------------------------------------------------------------------*/
+
+.fc-unthemed th,
+.fc-unthemed td,
+.fc-unthemed thead,
+.fc-unthemed tbody,
+.fc-unthemed .fc-divider,
+.fc-unthemed .fc-row,
+.fc-unthemed .fc-content,
+/* for gutter border */
+.fc-unthemed .fc-popover,
+.fc-unthemed .fc-list-view,
+.fc-unthemed .fc-list-heading td {
+	border-color: #ddd;
+}
+
+.fc-unthemed .fc-popover {
+	background-color: #fff;
+}
+
+.fc-unthemed .fc-divider,
+.fc-unthemed .fc-popover .fc-header,
+.fc-unthemed .fc-list-heading td {
+	background: #eee;
+}
+
+.fc-unthemed .fc-popover .fc-header .fc-close {
+	color: #666;
+}
+
+.fc-unthemed td.fc-today {
+	background: #fcf8e3;
+}
+
+.fc-highlight {
+	/* when user is selecting cells */
+	background: #bce8f1;
+	opacity: .3;
+}
+
+.fc-bgevent {
+	/* default look for background events */
+	background: rgb(143, 223, 130);
+	opacity: .3;
+}
+
+.fc-nonbusiness {
+	/* default look for non-business-hours areas */
+	/* will inherit .fc-bgevent's styles */
+	background: #d7d7d7;
+}
+
+.fc-unthemed .fc-disabled-day {
+	background: #d7d7d7;
+	opacity: .3;
+}
+
+.ui-widget .fc-disabled-day {
+	/* themed */
+	background-image: none;
+}
+
+
+/* Icons (inline elements with styled text that mock arrow icons)
+--------------------------------------------------------------------------------------------------*/
+
+.fc-icon {
+	display: inline-block;
+	height: 1em;
+	line-height: 1em;
+	font-size: 1em;
+	text-align: center;
+	overflow: hidden;
+	font-family: "Courier New", Courier, monospace;
+
+	/* don't allow browser text-selection */
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+
+/*
+Acceptable font-family overrides for individual icons:
+	"Arial", sans-serif
+	"Times New Roman", serif
+
+NOTE: use percentage font sizes or else old IE chokes
+*/
+
+.fc-icon:after {
+	position: relative;
+}
+
+.fc-icon-left-single-arrow:after {
+	content: "\02039";
+	font-weight: bold;
+	font-size: 200%;
+	top: -7%;
+}
+
+.fc-icon-right-single-arrow:after {
+	content: "\0203A";
+	font-weight: bold;
+	font-size: 200%;
+	top: -7%;
+}
+
+.fc-icon-left-double-arrow:after {
+	content: "\000AB";
+	font-size: 160%;
+	top: -7%;
+}
+
+.fc-icon-right-double-arrow:after {
+	content: "\000BB";
+	font-size: 160%;
+	top: -7%;
+}
+
+.fc-icon-left-triangle:after {
+	content: "\25C4";
+	font-size: 125%;
+	top: 3%;
+}
+
+.fc-icon-right-triangle:after {
+	content: "\25BA";
+	font-size: 125%;
+	top: 3%;
+}
+
+.fc-icon-down-triangle:after {
+	content: "\25BC";
+	font-size: 125%;
+	top: 2%;
+}
+
+.fc-icon-x:after {
+	content: "\000D7";
+	font-size: 200%;
+	top: 6%;
+}
+
+
+/* Buttons (styled <button> tags, normalized to work cross-browser)
+--------------------------------------------------------------------------------------------------*/
+
+.fc button {
+	/* force height to include the border and padding */
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+
+	/* dimensions */
+	margin: 0;
+	height: 2.1em;
+	padding: 0 .6em;
+
+	/* text & cursor */
+	font-size: 1em;
+	/* normalize */
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+/* Firefox has an annoying inner border */
+.fc button::-moz-focus-inner {
+	margin: 0;
+	padding: 0;
+}
+
+.fc-state-default {
+	/* non-theme */
+	border: 1px solid;
+}
+
+.fc-state-default.fc-corner-left {
+	/* non-theme */
+	border-top-left-radius: 4px;
+	border-bottom-left-radius: 4px;
+}
+
+.fc-state-default.fc-corner-right {
+	/* non-theme */
+	border-top-right-radius: 4px;
+	border-bottom-right-radius: 4px;
+}
+
+/* icons in buttons */
+
+.fc button .fc-icon {
+	/* non-theme */
+	position: relative;
+	top: -0.05em;
+	/* seems to be a good adjustment across browsers */
+	margin: 0 .2em;
+	vertical-align: middle;
+}
+
+/*
+  button states
+  borrowed from twitter bootstrap (http://twitter.github.com/bootstrap/)
+*/
+
+.fc-state-default {
+	background-color: #f5f5f5;
+	background-image: -webkit-gradient(linear, left top, left bottom, from(#ffffff), to(#e6e6e6));
+	background-image: linear-gradient(to bottom, #ffffff, #e6e6e6);
+	background-repeat: repeat-x;
+	border-color: #e6e6e6 #e6e6e6 #bfbfbf;
+	border-color: rgba(0, 0, 0, 0.1) rgba(0, 0, 0, 0.1) rgba(0, 0, 0, 0.25);
+	color: #333;
+	text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);
+	-webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.fc-state-hover,
+.fc-state-down,
+.fc-state-active,
+.fc-state-disabled {
+	color: #333333;
+	background-color: #e6e6e6;
+}
+
+.fc-state-hover {
+	color: #333333;
+	text-decoration: none;
+	background-position: 0 -15px;
+	-webkit-transition: background-position 0.1s linear;
+	transition: background-position 0.1s linear;
+}
+
+.fc-state-down,
+.fc-state-active {
+	background-color: #cccccc;
+	background-image: none;
+	-webkit-box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.05);
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.fc-state-disabled {
+	cursor: default;
+	background-image: none;
+	opacity: 0.65;
+	-webkit-box-shadow: none;
+	box-shadow: none;
+}
+
+
+/* Buttons Groups
+--------------------------------------------------------------------------------------------------*/
+
+.fc-button-group {
+	display: inline-block;
+}
+
+/*
+every button that is not first in a button group should scootch over one pixel and cover the
+previous button's border...
+*/
+
+.fc .fc-button-group > * {
+	/* extra precedence b/c buttons have margin set to zero */
+	float: left;
+	margin: 0 0 0 -1px;
+}
+
+.fc .fc-button-group > :first-child {
+	/* same */
+	margin-left: 0;
+}
+
+
+/* Popover
+--------------------------------------------------------------------------------------------------*/
+
+.fc-popover {
+	position: absolute;
+	-webkit-box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+}
+
+.fc-popover .fc-header {
+	/* TODO: be more consistent with fc-head/fc-body */
+	padding: 2px 4px;
+}
+
+.fc-popover .fc-header .fc-title {
+	margin: 0 2px;
+}
+
+.fc-popover .fc-header .fc-close {
+	cursor: pointer;
+}
+
+.fc-ltr .fc-popover .fc-header .fc-title,
+.fc-rtl .fc-popover .fc-header .fc-close {
+	float: left;
+}
+
+.fc-rtl .fc-popover .fc-header .fc-title,
+.fc-ltr .fc-popover .fc-header .fc-close {
+	float: right;
+}
+
+/* unthemed */
+
+.fc-unthemed .fc-popover {
+	border-width: 1px;
+	border-style: solid;
+}
+
+.fc-unthemed .fc-popover .fc-header .fc-close {
+	font-size: .9em;
+	margin-top: 2px;
+}
+
+/* jqui themed */
+
+.fc-popover > .ui-widget-header + .ui-widget-content {
+	border-top: 0;
+	/* where they meet, let the header have the border */
+}
+
+
+/* Misc Reusable Components
+--------------------------------------------------------------------------------------------------*/
+
+.fc-divider {
+	border-style: solid;
+	border-width: 1px;
+}
+
+hr.fc-divider {
+	height: 0;
+	margin: 0;
+	padding: 0 0 2px;
+	/* height is unreliable across browsers, so use padding */
+	border-width: 1px 0;
+}
+
+.fc-clear {
+	clear: both;
+}
+
+.fc-bg,
+.fc-bgevent-skeleton,
+.fc-highlight-skeleton,
+.fc-helper-skeleton {
+	/* these element should always cling to top-left/right corners */
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+}
+
+.fc-bg {
+	bottom: 0;
+	/* strech bg to bottom edge */
+}
+
+.fc-bg table {
+	height: 100%;
+	/* strech bg to bottom edge */
+}
+
+
+/* Tables
+--------------------------------------------------------------------------------------------------*/
+
+.fc table {
+	width: 100%;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	/* fix scrollbar issue in firefox */
+	table-layout: fixed;
+	border-collapse: collapse;
+	border-spacing: 0;
+	font-size: 1em;
+	/* normalize cross-browser */
+}
+
+.fc th {
+	text-align: center;
+}
+
+.fc th,
+.fc td {
+	border-style: solid;
+	border-width: 1px;
+	padding: 0;
+	vertical-align: top;
+}
+
+.fc td.fc-today {
+	border-style: double;
+	/* overcome neighboring borders */
+}
+
+
+/* Internal Nav Links
+--------------------------------------------------------------------------------------------------*/
+
+a[data-goto] {
+	cursor: pointer;
+}
+
+a[data-goto]:hover {
+	text-decoration: underline;
+}
+
+
+/* Fake Table Rows
+--------------------------------------------------------------------------------------------------*/
+
+.fc .fc-row {
+	/* extra precedence to overcome themes w/ .ui-widget-content forcing a 1px border */
+	/* no visible border by default. but make available if need be (scrollbar width compensation) */
+	border-style: solid;
+	border-width: 0;
+}
+
+.fc-row table {
+	/* don't put left/right border on anything within a fake row.
+	   the outer tbody will worry about this */
+	border-left: 0 hidden transparent;
+	border-right: 0 hidden transparent;
+
+	/* no bottom borders on rows */
+	border-bottom: 0 hidden transparent;
+}
+
+.fc-row:first-child table {
+	border-top: 0 hidden transparent;
+	/* no top border on first row */
+}
+
+
+/* Day Row (used within the header and the DayGrid)
+--------------------------------------------------------------------------------------------------*/
+
+.fc-row {
+	position: relative;
+}
+
+.fc-row .fc-bg {
+	z-index: 1;
+}
+
+/* highlighting cells & background event skeleton */
+
+.fc-row .fc-bgevent-skeleton,
+.fc-row .fc-highlight-skeleton {
+	bottom: 0;
+	/* stretch skeleton to bottom of row */
+}
+
+.fc-row .fc-bgevent-skeleton table,
+.fc-row .fc-highlight-skeleton table {
+	height: 100%;
+	/* stretch skeleton to bottom of row */
+}
+
+.fc-row .fc-highlight-skeleton td,
+.fc-row .fc-bgevent-skeleton td {
+	border-color: transparent;
+}
+
+.fc-row .fc-bgevent-skeleton {
+	z-index: 2;
+
+}
+
+.fc-row .fc-highlight-skeleton {
+	z-index: 3;
+}
+
+/*
+row content (which contains day/week numbers and events) as well as "helper" (which contains
+temporary rendered events).
+*/
+
+.fc-row .fc-content-skeleton {
+	position: relative;
+	z-index: 4;
+	padding-bottom: 2px;
+	/* matches the space above the events */
+}
+
+.fc-row .fc-helper-skeleton {
+	z-index: 5;
+}
+
+.fc-row .fc-content-skeleton td,
+.fc-row .fc-helper-skeleton td {
+	/* see-through to the background below */
+	background: none;
+	/* in case <td>s are globally styled */
+	border-color: transparent;
+
+	/* don't put a border between events and/or the day number */
+	border-bottom: 0;
+}
+
+.fc-row .fc-content-skeleton tbody td,
+/* cells with events inside (so NOT the day number cell) */
+.fc-row .fc-helper-skeleton tbody td {
+	/* don't put a border between event cells */
+	border-top: 0;
+}
+
+
+/* Scrolling Container
+--------------------------------------------------------------------------------------------------*/
+
+.fc-scroller {
+	-webkit-overflow-scrolling: touch;
+}
+
+/* TODO: move to agenda/basic */
+.fc-scroller > .fc-day-grid,
+.fc-scroller > .fc-time-grid {
+	position: relative;
+	/* re-scope all positions */
+	width: 100%;
+	/* hack to force re-sizing this inner element when scrollbars appear/disappear */
+}
+
+
+/* Global Event Styles
+--------------------------------------------------------------------------------------------------*/
+
+.fc-event {
+	position: relative;
+	/* for resize handle and other inner positioning */
+	display: block;
+	/* make the <a> tag block */
+	font-size: .85em;
+	line-height: 1.3;
+	border-radius: 3px;
+	border: 1px solid #3a87ad;
+	/* default BORDER color */
+	font-weight: normal;
+	/* undo jqui's ui-widget-header bold */
+}
+
+.fc-event,
+.fc-event-dot {
+	background-color: #3a87ad;
+	/* default BACKGROUND color */
+}
+
+/* overpower some of bootstrap's and jqui's styles on <a> tags */
+.fc-event,
+.fc-event:hover,
+.ui-widget .fc-event {
+	color: #fff;
+	/* default TEXT color */
+	text-decoration: none;
+	/* if <a> has an href */
+}
+
+.fc-event[href],
+.fc-event.fc-draggable {
+	cursor: pointer;
+	/* give events with links and draggable events a hand mouse pointer */
+}
+
+.fc-not-allowed,
+/* causes a "warning" cursor. applied on body */
+.fc-not-allowed .fc-event {
+	/* to override an event's custom cursor */
+	cursor: not-allowed;
+}
+
+.fc-event .fc-bg {
+	/* the generic .fc-bg already does position */
+	z-index: 1;
+	background: #fff;
+	opacity: .25;
+}
+
+#calendar {
+	margin: 25px 15px;
+}
+
+.fc-event .fc-content {
+	position: relative;
+	z-index: 2;
+}
+
+/* resizer (cursor AND touch devices) */
+
+.fc-event .fc-resizer {
+	position: absolute;
+	z-index: 4;
+}
+
+/* resizer (touch devices) */
+
+.fc-event .fc-resizer {
+	display: none;
+}
+
+.fc-event.fc-allow-mouse-resize .fc-resizer,
+.fc-event.fc-selected .fc-resizer {
+	/* only show when hovering or selected (with touch) */
+	display: block;
+}
+
+/* hit area */
+
+.fc-event.fc-selected .fc-resizer:before {
+	/* 40x40 touch area */
+	content: "";
+	position: absolute;
+	z-index: 9999;
+	/* user of this util can scope within a lower z-index */
+	top: 50%;
+	left: 50%;
+	width: 40px;
+	height: 40px;
+	margin-left: -20px;
+	margin-top: -20px;
+}
+
+
+/* Event Selection (only for touch devices)
+--------------------------------------------------------------------------------------------------*/
+
+.fc-event.fc-selected {
+	z-index: 9999 !important;
+	/* overcomes inline z-index */
+	-webkit-box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.fc-event.fc-selected.fc-dragging {
+	-webkit-box-shadow: 0 2px 7px rgba(0, 0, 0, 0.3);
+	box-shadow: 0 2px 7px rgba(0, 0, 0, 0.3);
+}
+
+
+/* Horizontal Events
+--------------------------------------------------------------------------------------------------*/
+
+/* bigger touch area when selected */
+.fc-h-event.fc-selected:before {
+	content: "";
+	position: absolute;
+	z-index: 3;
+	/* below resizers */
+	top: -10px;
+	bottom: -10px;
+	left: 0;
+	right: 0;
+}
+
+/* events that are continuing to/from another week. kill rounded corners and butt up against edge */
+
+.fc-ltr .fc-h-event.fc-not-start,
+.fc-rtl .fc-h-event.fc-not-end {
+	margin-left: 0;
+	border-left-width: 0;
+	padding-left: 1px;
+	/* replace the border with padding */
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+
+.fc-ltr .fc-h-event.fc-not-end,
+.fc-rtl .fc-h-event.fc-not-start {
+	margin-right: 0;
+	border-right-width: 0;
+	padding-right: 1px;
+	/* replace the border with padding */
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+/* resizer (cursor AND touch devices) */
+
+/* left resizer  */
+.fc-ltr .fc-h-event .fc-start-resizer,
+.fc-rtl .fc-h-event .fc-end-resizer {
+	cursor: w-resize;
+	left: -1px;
+	/* overcome border */
+}
+
+/* right resizer */
+.fc-ltr .fc-h-event .fc-end-resizer,
+.fc-rtl .fc-h-event .fc-start-resizer {
+	cursor: e-resize;
+	right: -1px;
+	/* overcome border */
+}
+
+/* resizer (mouse devices) */
+
+.fc-h-event.fc-allow-mouse-resize .fc-resizer {
+	width: 7px;
+	top: -1px;
+	/* overcome top border */
+	bottom: -1px;
+	/* overcome bottom border */
+}
+
+/* resizer (touch devices) */
+
+.fc-h-event.fc-selected .fc-resizer {
+	/* 8x8 little dot */
+	border-radius: 4px;
+	border-width: 1px;
+	width: 6px;
+	height: 6px;
+	border-style: solid;
+	border-color: inherit;
+	background: #fff;
+	/* vertically center */
+	top: 50%;
+	margin-top: -4px;
+}
+
+/* left resizer  */
+.fc-ltr .fc-h-event.fc-selected .fc-start-resizer,
+.fc-rtl .fc-h-event.fc-selected .fc-end-resizer {
+	margin-left: -4px;
+	/* centers the 8x8 dot on the left edge */
+}
+
+/* right resizer */
+.fc-ltr .fc-h-event.fc-selected .fc-end-resizer,
+.fc-rtl .fc-h-event.fc-selected .fc-start-resizer {
+	margin-right: -4px;
+	/* centers the 8x8 dot on the right edge */
+}
+
+
+/* DayGrid events
+----------------------------------------------------------------------------------------------------
+We use the full "fc-day-grid-event" class instead of using descendants because the event won't
+be a descendant of the grid when it is being dragged.
+*/
+
+.fc-day-grid-event {
+	margin: 1px 2px 0;
+	/* spacing between events and edges */
+	padding: 0 1px;
+}
+
+tr:first-child > td > .fc-day-grid-event {
+	margin-top: 2px;
+	/* a little bit more space before the first event */
+}
+
+.fc-day-grid-event.fc-selected:after {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	/* same z-index as fc-bg, behind text */
+	/* overcome the borders */
+	top: -1px;
+	right: -1px;
+	bottom: -1px;
+	left: -1px;
+	/* darkening effect */
+	background: #000;
+	opacity: .25;
+}
+
+.fc-day-grid-event .fc-content {
+	/* force events to be one-line tall */
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.fc-day-grid-event .fc-time {
+	font-weight: bold;
+}
+
+/* resizer (cursor devices) */
+
+/* left resizer  */
+.fc-ltr .fc-day-grid-event.fc-allow-mouse-resize .fc-start-resizer,
+.fc-rtl .fc-day-grid-event.fc-allow-mouse-resize .fc-end-resizer {
+	margin-left: -2px;
+	/* to the day cell's edge */
+}
+
+/* right resizer */
+.fc-ltr .fc-day-grid-event.fc-allow-mouse-resize .fc-end-resizer,
+.fc-rtl .fc-day-grid-event.fc-allow-mouse-resize .fc-start-resizer {
+	margin-right: -2px;
+	/* to the day cell's edge */
+}
+
+
+/* Event Limiting
+--------------------------------------------------------------------------------------------------*/
+
+/* "more" link that represents hidden events */
+
+a.fc-more {
+	margin: 1px 3px;
+	font-size: .85em;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+a.fc-more:hover {
+	text-decoration: underline;
+}
+
+.fc-limited {
+	/* rows and cells that are hidden because of a "more" link */
+	display: none;
+}
+
+/* popover that appears when "more" link is clicked */
+
+.fc-day-grid .fc-row {
+	z-index: 1;
+	/* make the "more" popover one higher than this */
+}
+
+.fc-more-popover {
+	z-index: 2;
+	width: 220px;
+}
+
+.fc-more-popover .fc-event-container {
+	padding: 10px;
+}
+
+
+/* Now Indicator
+--------------------------------------------------------------------------------------------------*/
+
+.fc-now-indicator {
+	position: absolute;
+	border: 0 solid red;
+}
+
+
+/* Utilities
+--------------------------------------------------------------------------------------------------*/
+
+.fc-unselectable {
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+
+
+/* Toolbar
+--------------------------------------------------------------------------------------------------*/
+
+.fc-toolbar {
+	text-align: center;
+}
+
+.fc-toolbar.fc-header-toolbar {
+	margin-bottom: 1em;
+}
+
+.fc-toolbar.fc-footer-toolbar {
+	margin-top: 1em;
+}
+
+.fc-toolbar .fc-left {
+	float: left;
+}
+
+.fc-toolbar .fc-right {
+	float: right;
+}
+
+.fc-toolbar .fc-center {
+	display: inline-block;
+}
+
+/* the things within each left/right/center section */
+.fc .fc-toolbar > * > * {
+	/* extra precedence to override button border margins */
+	float: left;
+	margin-left: .75em;
+}
+
+/* the first thing within each left/center/right section */
+.fc .fc-toolbar > * > :first-child {
+	/* extra precedence to override button border margins */
+	margin-left: 0;
+}
+
+/* title text */
+
+.fc-toolbar h2 {
+	margin: 0;
+}
+
+/* button layering (for border precedence) */
+
+.fc-toolbar button {
+	position: relative;
+}
+
+.fc-toolbar .fc-state-hover,
+.fc-toolbar .ui-state-hover {
+	z-index: 2;
+}
+
+.fc-toolbar .fc-state-down {
+	z-index: 3;
+}
+
+.fc-toolbar .fc-state-active,
+.fc-toolbar .ui-state-active {
+	z-index: 4;
+}
+
+.fc-toolbar button:focus {
+	z-index: 5;
+}
+
+
+/* View Structure
+--------------------------------------------------------------------------------------------------*/
+
+/* undo twitter bootstrap's box-sizing rules. normalizes positioning techniques */
+/* don't do this for the toolbar because we'll want bootstrap to style those buttons as some pt */
+.fc-view-container *,
+.fc-view-container *:before,
+.fc-view-container *:after {
+	-webkit-box-sizing: content-box;
+	box-sizing: content-box;
+}
+
+.fc-view,
+/* scope positioning and z-index's for everything within the view */
+.fc-view > table {
+	/* so dragged elements can be above the view's main element */
+	position: relative;
+	z-index: 1;
+}
+
+
+
+/* BasicView
+--------------------------------------------------------------------------------------------------*/
+
+/* day row structure */
+
+.fc-basicWeek-view .fc-content-skeleton,
+.fc-basicDay-view .fc-content-skeleton {
+	/* there may be week numbers in these views, so no padding-top */
+	padding-bottom: 1em;
+	/* ensure a space at bottom of cell for user selecting/clicking */
+}
+
+.fc-basic-view .fc-body .fc-row {
+	min-height: 4em;
+	/* ensure that all rows are at least this tall */
+}
+
+/* a "rigid" row will take up a constant amount of height because content-skeleton is absolute */
+
+.fc-row.fc-rigid {
+	overflow: hidden;
+}
+
+.fc-row.fc-rigid .fc-content-skeleton {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+}
+
+/* week and day number styling */
+
+.fc-day-top.fc-other-month {
+	opacity: 0.3;
+}
+
+.fc-basic-view .fc-week-number,
+.fc-basic-view .fc-day-number {
+	padding: 2px;
+}
+
+.fc-basic-view th.fc-week-number,
+.fc-basic-view th.fc-day-number {
+	padding: 0 2px;
+	/* column headers can't have as much v space */
+}
+
+.fc-ltr .fc-basic-view .fc-day-top .fc-day-number {
+	float: right;
+}
+
+.fc-rtl .fc-basic-view .fc-day-top .fc-day-number {
+	float: left;
+}
+
+.fc-ltr .fc-basic-view .fc-day-top .fc-week-number {
+	float: left;
+	border-radius: 0 0 3px 0;
+}
+
+.fc-rtl .fc-basic-view .fc-day-top .fc-week-number {
+	float: right;
+	border-radius: 0 0 0 3px;
+}
+
+.fc-basic-view .fc-day-top .fc-week-number {
+	min-width: 1.5em;
+	text-align: center;
+	background-color: #f2f2f2;
+	color: #808080;
+}
+
+/* when week/day number have own column */
+
+.fc-basic-view td.fc-week-number {
+	text-align: center;
+}
+
+.fc-basic-view td.fc-week-number > * {
+	/* work around the way we do column resizing and ensure a minimum width */
+	display: inline-block;
+	min-width: 1.25em;
+}
+
+/* YearView */
+.fc-year-view .fc-body .fc-row {
+	min-height: 4em;
+	/* ensure that all rows are at least this tall */
+}
+
+.fc-year-view .fc-week-number,
+.fc-year-view .fc-day-number {
+	padding: 2px;
+}
+
+.fc-year-view th.fc-week-number,
+.fc-year-view th.fc-day-number {
+	padding: 0 2px;
+	/* column headers can't have as much v space */
+}
+
+.fc-ltr .fc-year-view .fc-day-top .fc-day-number {
+	float: right;
+}
+
+.fc-rtl .fc-year-view .fc-day-top .fc-day-number {
+	float: left;
+}
+
+.fc-ltr .fc-year-view .fc-day-top .fc-week-number {
+	float: left;
+	border-radius: 0 0 3px 0;
+}
+
+.fc-rtl .fc-year-view .fc-day-top .fc-week-number {
+	float: right;
+	border-radius: 0 0 0 3px;
+}
+
+.fc-year-view .fc-day-top .fc-week-number {
+	min-width: 1.5em;
+	text-align: center;
+	background-color: #f2f2f2;
+	color: #808080;
+}
+
+/* when week/day number have own column */
+
+.fc-year-view td.fc-week-number {
+	text-align: center;
+}
+
+.fc-year-view td.fc-week-number > * {
+	/* work around the way we do column resizing and ensure a minimum width */
+	display: inline-block;
+	min-width: 1.25em;
+}
+
+.fc-year-view .fc-row table.fc-year-month-header {
+	border-left: 1px solid #dddddd;
+	border-right: 1px solid #dddddd;
+}
+
+.fc-year-monthly-name {
+	border-top: 1px solid #dddddd;
+	border-left: 1px solid #dddddd;
+	border-right: 1px solid #dddddd;
+
+	margin-top: 16px;
+	line-height: 24px;
+}
+
+.fc-year-monthly-name.fc-first {
+	margin-top: 0;
+}
+
+.fc-year-monthly-name a {
+	color: black;
+	font-size: 1.2em;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.fc-year-monthly-footer {}
+
+.fc-year-view .fc-row .fc-bg table {
+	/* missing borders */
+	border-left: 1px solid #dddddd;
+	border-right: 1px solid #dddddd;
+	height: 100%;
+	/* strech bg to bottom edge */
+}
+
+.fc-year-view .fc-row.fc-last .fc-bg table {
+	/* missing borders */
+	border-bottom: 1px solid #dddddd;
+	height: 100%;
+	/* strech bg to bottom edge */
+}
+
+.fc-year-monthly-td {
+	text-align: center;
+}
+
+.fc-year-month-border.fc-first {
+	width: 0;
+	max-width: 8px;
+}
+
+.fc-year-month-border.fc-last {
+	width: 0;
+	max-width: 8px;
+}
+
+.fc-year-month-separator {
+	width: 8px;
+}
+
+
+
+
+/* AgendaView all-day area
+--------------------------------------------------------------------------------------------------*/
+
+.fc-agenda-view .fc-day-grid {
+	position: relative;
+	z-index: 2;
+	/* so the "more.." popover will be over the time grid */
+}
+
+.fc-agenda-view .fc-day-grid .fc-row {
+	min-height: 3em;
+	/* all-day section will never get shorter than this */
+}
+
+.fc-agenda-view .fc-day-grid .fc-row .fc-content-skeleton {
+	padding-bottom: 1em;
+	/* give space underneath events for clicking/selecting days */
+}
+
+
+/* TimeGrid axis running down the side (for both the all-day area and the slot area)
+--------------------------------------------------------------------------------------------------*/
+
+.fc .fc-axis {
+	/* .fc to overcome default cell styles */
+	vertical-align: middle;
+	padding: 0 4px;
+	white-space: nowrap;
+}
+
+.fc-ltr .fc-axis {
+	text-align: right;
+}
+
+.fc-rtl .fc-axis {
+	text-align: left;
+}
+
+.ui-widget td.fc-axis {
+	font-weight: normal;
+	/* overcome jqui theme making it bold */
+}
+
+
+/* TimeGrid Structure
+--------------------------------------------------------------------------------------------------*/
+
+.fc-time-grid-container,
+/* so scroll container's z-index is below all-day */
+.fc-time-grid {
+	/* so slats/bg/content/etc positions get scoped within here */
+	position: relative;
+	z-index: 1;
+}
+
+.fc-time-grid {
+	min-height: 100%;
+	/* so if height setting is 'auto', .fc-bg stretches to fill height */
+}
+
+.fc-time-grid table {
+	/* don't put outer borders on slats/bg/content/etc */
+	border: 0 hidden transparent;
+}
+
+.fc-time-grid > .fc-bg {
+	z-index: 1;
+}
+
+.fc-time-grid .fc-slats,
+.fc-time-grid > hr {
+	/* the <hr> AgendaView injects when grid is shorter than scroller */
+	position: relative;
+	z-index: 2;
+}
+
+.fc-time-grid .fc-content-col {
+	position: relative;
+	/* because now-indicator lives directly inside */
+}
+
+.fc-time-grid .fc-content-skeleton {
+	position: absolute;
+	z-index: 3;
+	top: 0;
+	left: 0;
+	right: 0;
+}
+
+/* divs within a cell within the fc-content-skeleton */
+
+.fc-time-grid .fc-business-container {
+	position: relative;
+	z-index: 1;
+}
+
+.fc-time-grid .fc-bgevent-container {
+	position: relative;
+	z-index: 2;
+}
+
+.fc-time-grid .fc-highlight-container {
+	position: relative;
+	z-index: 3;
+}
+
+.fc-time-grid .fc-event-container {
+	position: relative;
+	z-index: 4;
+}
+
+.fc-time-grid .fc-now-indicator-line {
+	z-index: 5;
+}
+
+.fc-time-grid .fc-helper-container {
+	/* also is fc-event-container */
+	position: relative;
+	z-index: 6;
+}
+
+
+/* TimeGrid Slats (lines that run horizontally)
+--------------------------------------------------------------------------------------------------*/
+
+.fc-time-grid .fc-slats td {
+	height: 1.5em;
+	border-bottom: 0;
+	/* each cell is responsible for its top border */
+}
+
+.fc-time-grid .fc-slats .fc-minor td {
+	border-top-style: dotted;
+}
+
+.fc-time-grid .fc-slats .ui-widget-content {
+	/* for jqui theme */
+	background: none;
+	/* see through to fc-bg */
+}
+
+
+/* TimeGrid Highlighting Slots
+--------------------------------------------------------------------------------------------------*/
+
+.fc-time-grid .fc-highlight-container {
+	/* a div within a cell within the fc-highlight-skeleton */
+	position: relative;
+	/* scopes the left/right of the fc-highlight to be in the column */
+}
+
+.fc-time-grid .fc-highlight {
+	position: absolute;
+	left: 0;
+	right: 0;
+	/* top and bottom will be in by JS */
+}
+
+
+/* TimeGrid Event Containment
+--------------------------------------------------------------------------------------------------*/
+
+.fc-ltr .fc-time-grid .fc-event-container {
+	/* space on the sides of events for LTR (default) */
+	margin: 0 2.5% 0 2px;
+}
+
+.fc-rtl .fc-time-grid .fc-event-container {
+	/* space on the sides of events for RTL */
+	margin: 0 2px 0 2.5%;
+}
+
+.fc-time-grid .fc-event,
+.fc-time-grid .fc-bgevent {
+	position: absolute;
+	z-index: 1;
+	/* scope inner z-index's */
+}
+
+.fc-time-grid .fc-bgevent {
+	/* background events always span full width */
+	left: 0;
+	right: 0;
+}
+
+
+/* Generic Vertical Event
+--------------------------------------------------------------------------------------------------*/
+
+.fc-v-event.fc-not-start {
+	/* events that are continuing from another day */
+	/* replace space made by the top border with padding */
+	border-top-width: 0;
+	padding-top: 1px;
+
+	/* remove top rounded corners */
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+}
+
+.fc-v-event.fc-not-end {
+	/* replace space made by the top border with padding */
+	border-bottom-width: 0;
+	padding-bottom: 1px;
+
+	/* remove bottom rounded corners */
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+
+/* TimeGrid Event Styling
+----------------------------------------------------------------------------------------------------
+We use the full "fc-time-grid-event" class instead of using descendants because the event won't
+be a descendant of the grid when it is being dragged.
+*/
+
+.fc-time-grid-event {
+	overflow: hidden;
+	/* don't let the bg flow over rounded corners */
+}
+
+.fc-time-grid-event.fc-selected {
+	/* need to allow touch resizers to extend outside event's bounding box */
+	/* common fc-selected styles hide the fc-bg, so don't need this anyway */
+	overflow: visible;
+}
+
+.fc-time-grid-event.fc-selected .fc-bg {
+	display: none;
+	/* hide semi-white background, to appear darker */
+}
+
+.fc-time-grid-event .fc-content {
+	overflow: hidden;
+	/* for when .fc-selected */
+}
+
+.fc-time-grid-event .fc-time,
+.fc-time-grid-event .fc-title {
+	padding: 0 1px;
+}
+
+.fc-time-grid-event .fc-time {
+	font-size: .85em;
+	white-space: nowrap;
+}
+
+/* short mode, where time and title are on the same line */
+
+.fc-time-grid-event.fc-short .fc-content {
+	/* don't wrap to second line (now that contents will be inline) */
+	white-space: nowrap;
+}
+
+.fc-time-grid-event.fc-short .fc-time,
+.fc-time-grid-event.fc-short .fc-title {
+	/* put the time and title on the same line */
+	display: inline-block;
+	vertical-align: top;
+}
+
+.fc-time-grid-event.fc-short .fc-time span {
+	display: none;
+	/* don't display the full time text... */
+}
+
+.fc-time-grid-event.fc-short .fc-time:before {
+	content: attr(data-start);
+	/* ...instead, display only the start time */
+}
+
+.fc-time-grid-event.fc-short .fc-time:after {
+	content: "\000A0-\000A0";
+	/* seperate with a dash, wrapped in nbsp's */
+}
+
+.fc-time-grid-event.fc-short .fc-title {
+	font-size: .85em;
+	/* make the title text the same size as the time */
+	padding: 0;
+	/* undo padding from above */
+}
+
+/* resizer (cursor device) */
+
+.fc-time-grid-event.fc-allow-mouse-resize .fc-resizer {
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 8px;
+	overflow: hidden;
+	line-height: 8px;
+	font-size: 11px;
+	font-family: monospace;
+	text-align: center;
+	cursor: s-resize;
+}
+
+.fc-time-grid-event.fc-allow-mouse-resize .fc-resizer:after {
+	content: "=";
+}
+
+/* resizer (touch device) */
+
+.fc-time-grid-event.fc-selected .fc-resizer {
+	/* 10x10 dot */
+	border-radius: 5px;
+	border-width: 1px;
+	width: 8px;
+	height: 8px;
+	border-style: solid;
+	border-color: inherit;
+	background: #fff;
+	/* horizontally center */
+	left: 50%;
+	margin-left: -5px;
+	/* center on the bottom edge */
+	bottom: -5px;
+}
+
+
+/* Now Indicator
+--------------------------------------------------------------------------------------------------*/
+
+.fc-time-grid .fc-now-indicator-line {
+	border-top-width: 1px;
+	left: 0;
+	right: 0;
+}
+
+/* arrow on axis */
+
+.fc-time-grid .fc-now-indicator-arrow {
+	margin-top: -5px;
+	/* vertically center on top coordinate */
+}
+
+.fc-ltr .fc-time-grid .fc-now-indicator-arrow {
+	left: 0;
+	/* triangle pointing right... */
+	border-width: 5px 0 5px 6px;
+	border-top-color: transparent;
+	border-bottom-color: transparent;
+}
+
+.fc-rtl .fc-time-grid .fc-now-indicator-arrow {
+	right: 0;
+	/* triangle pointing left... */
+	border-width: 5px 6px 5px 0;
+	border-top-color: transparent;
+	border-bottom-color: transparent;
+}
+
+
+
+/* List View
+--------------------------------------------------------------------------------------------------*/
+
+/* possibly reusable */
+
+.fc-event-dot {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 5px;
+}
+
+/* view wrapper */
+
+.fc-rtl .fc-list-view {
+	direction: rtl;
+	/* unlike core views, leverage browser RTL */
+}
+
+.fc-list-view {
+	border-width: 1px;
+	border-style: solid;
+}
+
+/* table resets */
+
+.fc .fc-list-table {
+	table-layout: auto;
+	/* for shrinkwrapping cell content */
+}
+
+.fc-list-table td {
+	border-width: 1px 0 0;
+	padding: 8px 14px;
+}
+
+.fc-list-table tr:first-child td {
+	border-top-width: 0;
+}
+
+/* day headings with the list */
+
+.fc-list-heading {
+	border-bottom-width: 1px;
+}
+
+.fc-list-heading td {
+	font-weight: bold;
+}
+
+.fc-ltr .fc-list-heading-main {
+	float: left;
+}
+
+.fc-ltr .fc-list-heading-alt {
+	float: right;
+}
+
+.fc-rtl .fc-list-heading-main {
+	float: right;
+}
+
+.fc-rtl .fc-list-heading-alt {
+	float: left;
+}
+
+/* event list items */
+
+.fc-list-item.fc-has-url {
+	cursor: pointer;
+	/* whole row will be clickable */
+}
+
+.fc-list-item:hover td {
+	background-color: #f5f5f5;
+}
+
+.fc-list-item-marker,
+.fc-list-item-time {
+	white-space: nowrap;
+	width: 1px;
+}
+
+/* make the dot closer to the event title */
+.fc-ltr .fc-list-item-marker {
+	padding-right: 0;
+}
+
+.fc-rtl .fc-list-item-marker {
+	padding-left: 0;
+}
+
+.fc-list-item-title a {
+	/* every event title cell has an <a> tag */
+	text-decoration: none;
+	color: inherit;
+}
+
+.fc-list-item-title a[href]:hover {
+	/* hover effect only on titles with hrefs */
+	text-decoration: underline;
+}
+
+/* message when no events */
+
+.fc-list-empty-wrap2 {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+}
+
+.fc-list-empty-wrap1 {
+	width: 100%;
+	height: 100%;
+	display: table;
+}
+
+.fc-list-empty {
+	display: table-cell;
+	vertical-align: middle;
+	text-align: center;
+}
+
+.fc-unthemed .fc-list-empty {
+	/* theme will provide own background */
+	background-color: #eee;
+}
+
+
+
+/*-----------on off checkbox css-------------*/
+
+
+.button-switch {
+	margin: 0;
+	height: 30px;
+	position: relative;
+	width: 90px;
+}
+
+.button-switch .lbl-off,
+.button-switch .lbl-on {
+	cursor: pointer;
+	display: block;
+	font-size: 0;
+	font-weight: bold;
+	line-height: 1em;
+	position: absolute;
+	top: 0.5em;
+	-webkit-transition: opacity 0.25s ease-out 0.1s;
+	transition: opacity 0.25s ease-out 0.1s;
+	text-transform: uppercase;
+}
+
+.button-switch .lbl-off {
+	right: 0.4375em;
+}
+
+.button-switch .lbl-on {
+	color: #fefefe;
+	opacity: 0;
+	left: 0.4375em;
+}
+
+.button-switch .switch {
+	cursor: pointer;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	height: 0;
+	font-size: 1em;
+	left: 0;
+	line-height: 0;
+	outline: none;
+	position: absolute;
+	top: 0;
+	width: 0;
+}
+
+.button-switch .switch:before,
+.button-switch .switch:after {
+	content: '';
+	font-size: 1em;
+	position: absolute;
+}
+
+.button-switch .switch:before {
+	border-radius: 50px;
+	background: #bdc3c7;
+	height: 20px;
+	left: 0;
+	top: 5px;
+	-webkit-transition: background-color 0.25s ease-out 0.1s;
+	transition: background-color 0.25s ease-out 0.1s;
+	width: 50px;
+}
+
+.button-switch .switch:after {
+	-webkit-box-shadow: 0 0.0625em 0.375em 0 #666;
+	box-shadow: 0 0.0625em 0.375em 0 #666;
+	border-radius: 50%;
+	background: #fefefe;
+	height: 15px;
+	-webkit-transform: translate(0, 0);
+	transform: translate(0, 0);
+	-webkit-transition: -webkit-transform 0.25s ease-out 0.1s;
+	transition: -webkit-transform 0.25s ease-out 0.1s;
+	transition: transform 0.25s ease-out 0.1s;
+	transition: transform 0.25s ease-out 0.1s, -webkit-transform 0.25s ease-out 0.1s;
+	width: 15px;
+	top: 7px;
+	left: 3px;
+}
+
+.button-switch .switch:checked:after {
+	-webkit-transform: translate(29px, 0);
+	transform: translate(29px, 0);
+}
+
+.button-switch .switch:checked ~ .lbl-off {
+	opacity: 0;
+}
+
+.button-switch .switch:checked ~ .lbl-on {
+	opacity: 1;
+}
+
+.button-switch .switch#switch-orange:checked:before {
+	background: #2176bd;
+}
+
+.button-switch .switch#switch-blue:checked:before {
+	background: #3498db;
+}
+
+
+
+
+
+/*7-april-2020-dipak-pal*/
+
+
+/*css-for-/EventManagement/addEvent*/
+
+h1.eventManinTitle {
+	width: 100%;
+	text-align: center;
+	margin: 30px 0px;
+	font-weight: bold;
+	text-transform: uppercase;
+}
+
+.addEventForm {
+	max-width: 100%;
+	background: #fff;
+	-webkit-box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+	box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+	padding: 0 15px;
+	margin: 25px auto;
+	display: flex;
+	padding-top: 15px;
+	padding-bottom: 15px;
+}
+
+.addEventForm .eventTitle {
+	padding: 50px 0;
+}
+
+.addEventForm .form-group {
+	display: inline-block;
+	margin: 10px 15px;
+}
+
+.addEventForm label {
+	text-align: left;
+	cursor: inherit;
+	display: table;
+	position: relative;
+	margin: 0;
+}
+
+.addEventForm .form-group label.required:after {
+	content: '*';
+	color: red;
+}
+
+#createEventTicket .form-group label.required:after {
+	content: '*';
+	color: red;
+}
+
+#createEventTicket #qty-error {
+	color: red;
+}
+
+.addEventForm .form-group input,
+.addEventForm .form-group select {
+	padding: 10px 18px;
+	width: 100%;
+	-webkit-box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+	box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+	border: 0;
+}
+
+.addEventForm .form-group textarea {
+	min-height: 100px;
+	width: 830px;
+	border: 0;
+	-webkit-box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+	box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+}
+
+.addEventForm .submit-event-btn {
+	text-align: center;
+	padding: 10px 0 40px;
+}
+
+.addEventForm .submit-event-btn button {
+	margin: 15px 0;
+}
+
+.addEventForm .form-group input[type="file"] {
+	border: 0;
+	position: relative;
+}
+
+#video-preview {
+  display: none;
+}
+video#video-preview,#showEventSelectedImg {
+	max-width: 230px;
+	width: 100%;
+}
+#showEventSelectedVideo{
+	margin: 20px 0;
+}
+
+#showEventSelectedImg {
+  display: none;
+}
+
+.addEventForm .form-group input[type="file"]:before {
+	position: absolute;
+	content: 'Choose File';
+	background: #EFEFEF;
+	width: 91px;
+	bottom: 5px;
+	padding: 7px 5px;
+	top: 5px;
+	border-radius: 5px;
+	cursor: pointer;
+}
+
+.addEventForm .form-group input:focus,
+.addEventForm .form-group select:focus,
+.addEventForm .form-group textarea:focus {
+	outline: 0;
+	-webkit-box-shadow: 0 0 5px #557b97;
+	box-shadow: 0 0 5px #557b97;
+	-webkit-transition: .3s ease all;
+	transition: .3s ease all;
+}
+
+.addEventForm .form-group.website {
+	vertical-align: top;
+	margin-top: 15px;
+}
+
+.addEventForm button.btn.btn-primary {
+	padding: 0.5rem 1.75rem;
+}
+
+
+#eventWrapper .event-image {
+	width: 39%;
+	float: left;
+	padding: 7px;
+}
+
+#eventWrapper .event-image img {
+	width: 100%;
+	float: left;
+	-o-object-fit: contain;
+	object-fit: contain;
+	max-height: 500px;
+}
+
+#eventWrapper .event-info {
+	width: 58%;
+	float: left;
+	padding: 7px;
+	position: relative;
+}
+
+#eventWrapper span.event-start-date {
+	margin: 10px 0px;
+	display: block;
+}
+
+.event-info .event-desc {
+	margin: 10px 0;
+	display: block;
+}
+
+
+
+.event-info .event-location {
+	margin: 10px 0;
+	display: block;
+}
+
+.event-info .event-email {
+	display: block;
+	margin: 10px 0;
+}
+
+
+.event-info .event-desc .end-date,
+.event-info .event-email .end-date,
+.event-info .event-location .end-date {
+	font-weight: 400;
+	word-break: break-word;
+}
+
+
+.event-info h3.event-title {
+	padding: 15px 0px;
+	border-bottom: 1px solid #000;
+	text-transform: capitalize;
+	color: #000;
+	font-weight: bold;
+}
+
+.event-info h3.event-title:hover {
+	color: var(--p-surface-hovered);
+}
+
+#eventWrapper button.btn.btn-sm.btn-danger {
+	padding: 0.5rem 1.75rem;
+}
+
+#eventWrapper {
+	width: 90%;
+	margin: 0 auto;
+}
+
+
+#eventWrapper span.event-approve {
+	background-color: var(--p-surface-success, #bbe5b3);
+	color: #414f3e;
+	text-align: center;
+	padding: 5px 10px;
+	border-radius: 25px;
+	-webkit-box-pack: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	margin: 10px 0;
+	position: absolute;
+	top: 10px;
+	right: 0;
+}
+
+#eventWrapper span.event-pending {
+	position: absolute;
+	top: 10px;
+	right: 0;
+	background-color: var(--p-surface-success, #fff46e);
+	color: #414f3e;
+	text-align: center;
+	border-radius: 25px;
+	-webkit-box-pack: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	margin: 10px 0;
+	padding: 5px 15px;
+}
+
+.event-wrapp {
+	background: #fff;
+	outline: .1rem solid transparent;
+	-webkit-box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+	box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+	/* float: left; */
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-ms-flex-wrap: wrap;
+	flex-wrap: wrap;
+	margin: 15px auto;
+	border-radius: var(--p-border-radius-wide, 3px);
+}
+
+#showEventSelectedImg img {
+	margin: 20px 0;
+	-webkit-box-shadow: 5px 5px 5px rgba(0, 0, 0, .3);
+	box-shadow: 5px 5px 5px rgba(0, 0, 0, .3);
+}
+
+#eventWrapper button.btn.btn-sm.btn-primary {
+	padding: 0.5rem 1.75rem;
+}
+
+
+
+#eventWrapper a.event-website {
+	display: inline-block;
+	margin: 10px 0px;
+}
+
+#eventWrapper .form-inline {
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-pack: end;
+	-ms-flex-pack: end;
+	justify-content: flex-end;
+}
+
+#eventWrapper form {
+	margin: 10px;
+	display: inline-block;
+}
+
+#eventWrapper form:last-child {
+	margin-right: 0;
+}
+
+.category-wrapper table .category-title a,
+.category-wrapper table form button {
+	width: 150px;
+	height: 45px;
+}
+
+.event-info #manageEventTicket {
+	display: inline-block;
+	margin: 10px 0;
+}
+
+#eventWrapper .event-image {
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-ms-flex-line-pack: center;
+	align-content: center;
+
+	-ms-flex-wrap: wrap;
+
+	flex-wrap: wrap;
+}
+
+.event-ticket-wrapper .event-form {
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-ms-flex-wrap: wrap;
+	flex-wrap: wrap;
+	margin: 15px 0;
+	-webkit-box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+	box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+	background: #fff;
+}
+
+.event-ticket-wrapper .event-form .event-img {
+	width: 45%;
+	text-align: center;
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-align: center;
+	-ms-flex-align: center;
+	align-items: center;
+}
+
+.event-ticket-wrapper .event-form .event-img img {
+	width: 100%;
+}
+
+.event-ticket-wrapper .event-form form#createEventTicket {
+	width: 50%;
+}
+
+.event-ticket-wrapper a.all-events {
+	margin: 30px 0 10px;
+	display: inline-block;
+	background: #3490dc;
+	color: #fff;
+	padding: 10px 15px;
+	border-radius: 4px;
+}
+
+.event-ticket-wrapper a.all-events:hover {
+	background: #227dc7;
+	-webkit-transition: .3s ease all;
+	transition: .3s ease all;
+}
+
+
+.category-wrapper table .category-title a {
+	display: inline-block;
+	background: #3490dc;
+	color: #fff;
+	padding: 10px 15px;
+	border-radius: 4px;
+}
+
+.category-wrapper table .category-title form button {
+	display: inline-block;
+	padding: 10px 15px;
+	border-radius: 4px;
+
+}
+
+.category-wrapper table .category-title form {
+	margin: 0 !important;
+}
+
+.event-wrapper .category-wrapper table tr:nth-child(odd) {
+	background: rgba(0, 123, 255, 0.05);
+}
+
+.category-wrapper .table td,
+.category-wrapper .table th {
+	vertical-align: middle;
+}
+
+.category-wrapper table .category-title a:hover {
+	background: #227dc7;
+	-webkit-transition: .3s ease all;
+	transition: .3s ease all;
+	text-decoration: none;
+}
+
+.addCategoryForm h1.categoryManinTitle {
+	width: 100%;
+	text-align: center;
+	margin: 30px 0px;
+	font-weight: bold;
+	text-transform: uppercase;
+}
+
+.app-wrapper {
+	width: 55rem;
+	margin: 0 auto;
+}
+
+.app-wrapper button.btn.btn-primary {
+	padding: 0.5rem 1.75rem;
+}
+
+.app-wrapper .category-wrapp {
+	width: 100%;
+	float: left;
+	padding: 10px 0;
+	margin: 8px 0;
+}
+
+/*==================amar 08-04-2020======================*/
+a:hover {
+	text-decoration: none;
+}
+
+.app-wrapper span.event-number {
+	float: left;
+	margin: 5px;
+	vertical-align: middle;
+	line-height: 25px;
+	padding-left: 25px;
+}
+
+.app-content .category-wrapper .category-wrapp {
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-orient: horizontal;
+	-webkit-box-direction: normal;
+	-ms-flex-direction: row;
+	flex-direction: row;
+	-webkit-box-pack: justify;
+	-ms-flex-pack: justify;
+	justify-content: space-between;
+	-webkit-box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+	box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+	border-radius: var(--p-border-radius-wide, 3px);
+	-webkit-box-align: center;
+	-ms-flex-align: center;
+	align-items: center;
+	background: #fff;
+}
+
+.app-content .category-wrapper .category-wrapp .category-title {
+	width: 100%;
+	margin: 0 50px;
+	text-align: center;
+}
+
+.app-content .category-wrapper .category-wrapp .category-title input {
+	margin: 0 10px;
+	width: 100%;
+	border: 1px solid #E6E6E8;
+	border-radius: 5px;
+	padding: 5px 10px;
+}
+
+.app-content .category-wrapper .category-wrapp .category-action {
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-orient: horizontal;
+	-webkit-box-direction: normal;
+	-ms-flex-direction: row;
+	flex-direction: row;
+}
+
+.app-content .category-wrapper .category-wrapp .category-action button {
+	margin: 0 10px;
+	height: 35px;
+	width: 100px;
+}
+
+.eventForm .form-group label,
+.categoryForm .form-group label {
+	font-weight: 600;
+}
+
+.event-info .event-info .event-title {
+	font-weight: bold;
+}
+
+.event-info .event-dates .event-start-date,
+.event-info .event-cat,
+.event-info .event-desc,
+.event-info .event-location,
+.event-info .event-email {
+	font-weight: 600;
+}
+
+span.event-normal-text {
+	font-weight: 400;
+}
+
+.event-info .event-dates .event-start-date .start-date,
+.event-info .event-cat .end-date,
+.event-info .event-dates .event-start-date .end-date {
+	font-weight: 400;
+}
+
+.categoryForm .form-group {
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-ms-flex-wrap: wrap;
+	flex-wrap: wrap;
+	-webkit-box-pack: justify;
+	-ms-flex-pack: justify;
+	justify-content: space-between;
+	padding: 0 10px;
+}
+
+.categoryForm .form-group input[type="text"] {
+	max-width: 80%;
+}
+
+.categoryForm .form-group button[type="submit"] {
+	max-width: 20%;
+}
+
+.categoryForm .form-group label {
+	width: 100%;
+}
+
+.category-wrapper .addCategoryForm {
+	padding-bottom: 50px;
+	margin-bottom: 50px;
+	border-bottom: 2px solid rgba(0, 0, 0, .2);
+}
+
+.category-wrapper .addCategoryForm .categoryForm {
+	-webkit-box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+	box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+	padding: 30px;
+	background: #fff;
+}
+
+h2.category-title {
+	text-align: center;
+	font-weight: bold;
+	font-size: 2.25rem;
+	text-transform: uppercase;
+}
+
+.event-ticket-success {
+	text-align: center;
+	margin: 15px 0 0 0;
+}
+
+.event-ticket-success-msg {
+	text-align: center;
+	margin: 15px 0;
+}
+
+.event-ticket-success-msg .event-ticket-msg-success {
+	display: flow-root;
+	background: #FFF9ED;
+	padding: 15px 0;
+	border-left: 4px solid #FFC647;
+}
+
+.event-ticket-success span {
+	display: block;
+	background: #FFF9ED;
+	padding: 15px 0;
+	border-left: 4px solid #FFC647;
+}
+
+.empty-event-wrapper {
+	text-align: center;
+	height: 50vh;
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-orient: vertical;
+	-webkit-box-direction: normal;
+	-ms-flex-direction: column;
+	flex-direction: column;
+	-webkit-box-pack: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	-webkit-box-align: center;
+	-ms-flex-align: center;
+	align-items: center;
+}
+
+.empty-event-wrapper h2.event-wrapp {
+	background: transparent;
+	-webkit-box-shadow: none;
+	box-shadow: none;
+	display: block;
+	text-align: center;
+	font-size: 25px;
+}
+
+.empty-event-wrapper img {
+	max-width: 120px;
+	margin: 0 0 30px;
+}
+
+.event-expire:hover,
+.event-running:hover,
+.event-future:hover {
+	color: black;
+}
+
+.event-expire {
+	padding: 5px 0;
+	background: #EBC8C3;
+	color: #872D2C;
+	border: 1px solid #872D2C;
+	text-align: center;
+}
+
+.event-running {
+	padding: 5px 0;
+	background: #DEF3D6;
+	color: #4A5E42;
+	border: 1px solid #4A5E42;
+	text-align: center;
+}
+
+.event-future {
+	padding: 5px 0;
+	background: #F8F3D6;
+	color: #9E8954;
+	border: 1px solid #9E8954;
+	text-align: center;
+}
+
+#eventWrapper .alert.alert-success {
+	margin-top: 15px;
+}
+
+#eventWrapper .alert.alert-danger {
+	margin-top: 15px;
+}
+
+#showCustomisation,
+#showHowToConfigure {
+	margin: 20px 15px;
+	position: relative;
+	padding: 10px 20px;
+	position: relative;
+}
+
+#showCustomisation {
+	padding-right: 40px;
+}
+
+#showCustomisation:after {
+	content: '';
+	position: absolute;
+	border: solid #fff;
+	border-width: 0 2px 2px 0;
+	display: inline-block;
+	padding: 4px;
+	right: 15px;
+	-webkit-transform: rotate(45deg);
+	transform: rotate(45deg);
+}
+
+#showCustomisation.arrowSign:after {
+	-webkit-transform: rotate(-135deg);
+	transform: rotate(-135deg);
+	top: 14px;
+	-webkit-transition: .5s ease all;
+	transition: .5s ease all;
+}
+
+#customisationContainer {
+	padding: 30px 15px;
+	background: #fff;
+	margin: 15px;
+	-webkit-box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+	box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+}
+
+#customisationContainer .required-fields {
+	font-size: 25px;
+	font-weight: 600;
+}
+
+#customisationContainer .cust-wrapper {
+	padding: 10px 15px;
+}
+
+
+
+#customisationContainer .cust-wrapper .input-name {
+	font-size: 15px;
+}
+
+#customisationContainer .customization-wrapper {
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-ms-flex-wrap: wrap;
+	flex-wrap: wrap;
+}
+
+#howToConfigureContainer span {
+	display: block;
+	padding: 0 0 20px;
+}
+
+#howToConfigureContainer {
+	margin: 15px;
+	padding: 10px 15px;
+	background: #fff;
+	-webkit-box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+	box-shadow: var(--p-card-shadow, 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15));
+}
+
+
+
+.note {
+	color: red;
+	font-weight: 700;
+	margin: 10px 0;
+}
+.note span {
+	color: #000000;
+	font-weight: 400;
+}
+.guide-section .page-header {
+	text-align: center;
+	margin: 40px 0 0;
+}
+.pagination .fas {
+	margin: 0 8px;
+}
+
+.pagination li:last-of-type {
+margin-left: 15px;
+}
+@media screen and (max-width: 991px) {
+	.radiobtn {
+		margin-bottom: 1rem;
+	}
+	.products_widhlist {
+		margin-bottom: 1rem;
+	}
+	.row.checkcolor .round {
+		margin-bottom: 1rem;
+	}
+}
+
+@media screen and (max-width: 575px) {
+	.wishlist-card {
+		padding: 25px 20px;
+	}
+}
+
+@media screen and (min-width: 1450px) {
+	.container {
+		max-width: 1200px !important;
+	}
+}
+/* Guide page end */
+/*************Responsive start*************/
+
+@media (max-width: 1199px) {
+	#eventWrapper span.event-approve {
+		right: 15px;
+	}
+
+	#eventWrapper span.event-pending {
+		right: 15px;
+	}
+
+	.addEventForm {
+		max-width: calc(100% - 30px);
+		margin: 15px;
+		text-align: center;
+		width: 100%;
+	}
+
+}
+
+@media(max-width:1024px) {
+
+	.addEventForm .form-group {
+		display: inline-block;
+		margin: 10px 15px;
+		width: calc(100% - 30px);
+	}
+
+	.addEventForm .form-group textarea {
+		max-width: 100%;
+		width: 100%;
+	}
+
+
+	.addEventForm .form-group input,
+	.addEventForm .form-group select {
+		max-width: 100%;
+		width: 100%;
+	}
+
+}
+
+@media (max-width: 991px) {
+
+
+	.app-wrapper {
+		width: 100%;
+	}
+
+
+	.category-wrapper table {
+		overflow: auto;
+		width: 700px;
+	}
+
+	#eventWrapper .event-image {
+		width: 100%;
+		float: left;
+		padding: 7px;
+	}
+
+	#eventWrapper .event-info {
+		width: 100%;
+		float: left;
+		padding: 7px;
+	}
+
+
+}
+
+@media (max-width: 768px) {
+
+	h2.event-wrapp {
+		font-size: 20px;
+	}
+
+	.event-ticket-wrapper .event-form .event-img {
+		width: 100%;
+	}
+
+	.event-ticket-wrapper .event-form form#createEventTicket {
+		width: 100%;
+	}
+
+	.event-ticket-wrapper .event-form {
+		padding: 15px;
+	}
+
+	.addEventForm .form-group textarea {
+		max-width: 320px;
+	}
+
+
+	.addEventForm .eventTitle {
+		padding: 20px 0;
+	}
+
+	.addEventForm .form-group {
+		margin: 10px 0;
+	}
+
+	.category-wrapper .addCategoryForm {
+		padding-bottom: 10px;
+		margin-bottom: 30px;
+	}
+
+	.app-content .category-wrapper .category-wrapp .category-title {
+		margin: 0 10px;
+	}
+
+	.app-content .category-wrapper .category-wrapp .category-title input {
+		margin: 0;
+	}
+
+	.app-wrapper span.event-number {
+		padding-left: 10px;
+	}
+
+	.app-content .category-wrapper .category-wrapp .category-action button {
+		margin: 0 5px;
+		width: 50px;
+	}
+
+	#eventWrapper form {
+		margin: 10px 0;
+	}
+
+	#eventWrapper .form-inline {
+		-webkit-box-pack: center;
+		-ms-flex-pack: center;
+		justify-content: space-between;
+	}
+
+	.app-wrapper {
+		width: 100%;
+	}
+
+	.categoryForm .form-group button[type="submit"] {
+		max-width: 100%;
+		margin: 15px auto;
+	}
+
+	.categoryForm .form-group input[type="text"] {
+		max-width: 100%;
+	}
+}
+
+@media(max-width:639px) {
+
+	#showCustomisation,
+	#showHowToConfigure {
+		margin: 15px 5px;
+		padding: 10px 15px;
+
+	}
+
+	#showCustomisation {
+		padding-right: 40px;
+	}
+
+	#customisationContainer .cust-wrapper {
+		width: 100%;
+		display: -webkit-box;
+		display: -ms-flexbox;
+		display: flex;
+		-webkit-box-pack: justify;
+		-ms-flex-pack: justify;
+		justify-content: space-between;
+		padding: 10px 0;
+	}
+
+	.button-switch {
+		width: 50px;
+	}
+
+	.fc-header-toolbar .fc-center h2 {
+		font-size: 15px;
+	}
+
+	.fc-widget-header:first-child table {
+		margin-bottom: 0;
+	}
+
+	.fc-widget-header th {
+		font-size: 12px;
+	}
+
+	.fc-header-toolbar .fc-left .fc-button-group button {
+		display: block;
+		padding: 0;
+		font-size: 15px;
+	}
+
+	.fc-header-toolbar .fc-left {
+		width: 66px;
+		margin-left: 15px;
+	}
+
+	.fc-header-toolbar .fc-left .fc-button-group {
+		width: 100%;
+	}
+
+	.fc-header-toolbar .fc-left .fc-button-group button span {
+		top: 0;
+	}
+
+	.fc-header-toolbar .fc-today-button {
+		display: block;
+		margin: 10px 0 0;
+		width: 100%;
+		font-size: 12px;
+		padding: 0;
+	}
+
+	.fc-right .fc-button-group {
+		display: block;
+		margin-left: auto !important;
+		margin-right: 15px;
+		width: 65px;
+	}
+
+	.fc-right .fc-button-group button {
+		margin: 5px 0;
+		width: 100%;
+		padding: 0;
+		font-size: 12px;
+	}
+
+}
+
+@media (max-width:374px) {
+	.addEventForm .form-group textarea {
+		max-width: 290px;
+	}
+
+	.addEventForm .form-group input,
+	.addEventForm .form-group select {
+		max-width: 290px;
+	}
+
+	.addEventForm {
+		padding: 0;
+	}
+
+	.addEventForm .form-group textarea {
+		max-width: 290px;
+	}
+}
+
+/* Google calendar functionality */
+.g-calender-wrapper{
+	display: flex;
+	align-items: center;
+	padding-bottom: 10px;
+}
+
+.g-calender-wrapper .google_Calendar{
+	width: auto;
+	margin-left: 15px;
+}
+
+/* Qr code functionality. */
+.qr-code-wrapper{
+	width: 100%;
+}
+.qr-code-wrapper .qr_input_wrapper{
+	display: flex;
+	width: 100%;
+	align-items: center;
+}
+.qr-code-wrapper label{
+	display: inline-block;
+}
+
+.qr-code-wrapper .QRcode_checkbox{
+	display: inline-block;
+	margin-left: 15px;
+}
+
+/* map functionality */
+
+.map-show-btn{
+	width: 100%;
+	display: flex;
+	align-items: center;
+	padding-bottom: 10px;
+}
+.map-show-btn label{
+	margin-bottom: 0;
+}
+.map-show-btn #map-show-button{
+	margin-left: 15px;
+}
+
+.direction-btn{
+	position: relative;
+	padding-bottom: 15px;
+	padding-top: 10px;
+	cursor: pointer;
+}
+
+.direction-btn:hover {
+	color: #3b94f0;
+}
+
+.direction-btn::after{
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  width: 100%;
+  border-bottom: 2px solid currentColor;
+  transform: scale(0);
+  transform-origin: 0 50%;
+  transition: all 0.6s ease;
+}
+.direction-btn:hover:after{
+  transform: scale(1);
+}
+
+
+.mag-emp .content-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+}
+
+.mag-emp .content-wrapper .event-form-wrapper,
+.event-form-wrapper {
+	padding: 0 10px;
+	flex: 1 0 50%;
+}
+
+.mag-emp .content-wrapper .map-wrapper,
+.map-wrapper{
+	width: 100%;
+	/* height: 300px !important; */
+	padding: 0 10px;
+}
+
+.addEventForm .form-group{
+	width: 50%;
+}
+
+.addEventForm .form-group {
+	width: calc( 50% - 20px );
+	display: inline-block;
+	margin: 10px 5px;
+}
+
+.addEventForm form {
+	flex: 1 0 50%;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+}
+
+/* klaviyo toggle button */
+
+.klaviyo-Api-wrapper .Polaris-Link__IconLockup {
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.klaviyo-Api-wrapper span.Polaris-Icon svg {
+	position: relative;
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	fill: #21a0dd;
+	max-height: 100%;
+}
+
+.klaviyo-Api-wrapper span.Polaris-Icon {
+	display: block;
+	height: 20px;
+	width: 20px;
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+.font-light{
+color: rgb(109 113 117);
+}
+
+a.Polaris-Link {
+	line-height: 0;
+	text-decoration: underline;
+}
+.switch-wrapper .switch-btn { 
+	cursor: pointer;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	height: 0;
+	font-size: 1em;
+	left: 0;
+	line-height: 0;
+	outline: none;
+	position: absolute;
+	top: 0;
+	width: 0;
+	outline: none;
+	border: none;
+}
+
+.switch-wrapper {
+	position:relative;
+	padding-bottom: 30px;
+	margin-top: 10px;
+}
+.klaviyo-Api-wrapper input#klaviyoApiKey {
+	display: block;
+	width: 100%;
+	border-radius: 5px;
+	border: 1px solid #cdd4da;
+	padding: 5px;
+}
+
+.switch-wrapper .switch-btn::before {
+	border-radius: 50px;
+	background: #bdc3c7;
+	height: 20px;
+	left: 0;
+	top: 5px;
+	-webkit-transition: background-color 0.25s ease-out 0.1s;
+	transition: background-color 0.25s ease-out 0.1s;
+	width: 50px;
+	content: '';
+	font-size: 1em;
+	position: absolute;
+}
+
+.switch-wrapper .switch-btn.active:after {
+	-webkit-transform: translate(29px, 0);
+	transform: translate(29px, 0);
+}
+
+.switch-wrapper .switch-btn.active::before {
+	background-color: #2176bd;
+}
+
+.switch-wrapper .switch-btn:after {
+	content: '';
+	font-size: 1em;
+	position: absolute;
+	-webkit-box-shadow: 0 0.0625em 0.375em 0 #666;
+	box-shadow: 0 0.0625em 0.375em 0 #666;
+	border-radius: 50%;
+	background: #fefefe;
+	height: 15px;
+	-webkit-transform: translate(0, 0);
+	transform: translate(0, 0);
+	-webkit-transition: -webkit-transform 0.25s ease-out 0.1s;
+	transition: -webkit-transform 0.25s ease-out 0.1s;
+	transition: transform 0.25s ease-out 0.1s;
+	transition: transform 0.25s ease-out 0.1s, -webkit-transform 0.25s ease-out 0.1s;
+	width: 15px;
+	top: 7px;
+	left: 3px;
+}
+
+.form-group.full-width{
+	width: 100%;
+}
+
+.main-wrapper{
+	display: flex;
+	padding: 30px 0;
+	flex-wrap: wrap;
+}
+
+.main-wrapper .content-for-klaviyo{
+	flex: 0 0 40%;
+	padding-right: 30px;
+}
+
+.main-wrapper .kalviyo-content{
+	flex: 0 0 60%;
+}
+
+.kalviyo-content {
+	background: #fff;
+	border-radius: 10px;
+	box-shadow: azure;
+	box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+	padding: 15px;
+}
+
+input#klaviyoApiKey {
+	display: block;
+	width: 100%;
+	border-radius: 5px;
+	border: 1px solid #000;
+	padding: 5px;
+}
+
+.custom_select {
+	padding: 3px;
+	background: transparent;
+	border-radius: 5px;
+	display: block;
+	width: 50%;
+}
+
+/* loader */
+
+div#loader {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 5;
+}
+
+#popup .loader_overley{
+	background: #919090;
+	width: 100%;
+	height: 100%;
+	position: fixed;
+	top: 0;
+	left: 0;
+	opacity: .3;
+	z-index: 4;
+}
