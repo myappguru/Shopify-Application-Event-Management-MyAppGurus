@@ -201,6 +201,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Auto-migrate legacy offline tokens
+    |--------------------------------------------------------------------------
+    |
+    | When true, a shop still holding a non-expiring offline token is exchanged
+    | for an expiring one the first time its API is used. Already-migrated shops
+    | are always refreshed regardless of this flag.
+    |
+    */
+
+    'expiring_tokens_auto_migrate' => env('SHOPIFY_EXPIRING_TOKENS_AUTO_MIGRATE', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Shopify API Grant Mode
     |--------------------------------------------------------------------------
     |

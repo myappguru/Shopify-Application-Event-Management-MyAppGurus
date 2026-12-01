@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Osiset\ShopifyApp\Actions\InstallShop as BaseInstallShop;
+use App\Actions\InstallShop as CustomInstallShop;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -13,7 +15,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        $this->app->bind(BaseInstallShop::class, CustomInstallShop::class);
     }
 
     /**
